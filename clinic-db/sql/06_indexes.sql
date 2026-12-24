@@ -29,7 +29,6 @@ EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF)
 SELECT * FROM appointments_bench
 WHERE doctor_id = 3 AND start_time BETWEEN '2026-03-01' AND '2026-03-31';
 
--- ---------- 4) Partial index: only the rows we actually query ----------
 CREATE INDEX idx_bench_scheduled ON appointments_bench(start_time) WHERE status = 'scheduled';
 EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF)
 SELECT * FROM appointments_bench WHERE status = 'scheduled' AND start_time > '2026-12-01';
