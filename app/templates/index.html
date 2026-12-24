@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<h2>Приёмы</h2>
+<form class="card row" method="get">
+  <label>Дата <input type="date" name="day" value="{{day}}"></label>
+  <label>Статус <select name="status"><option value="">все</option>
+    {% for s in ["scheduled","completed","cancelled","no_show"] %}<option {{"selected" if s==status}}>{{s}}</option>{% endfor %}</select></label>
+  <button>Фильтр</button> <a href="/">сбросить</a>
+</form>
+<table><tr><th>№</th><th>Время</th><th>Пациент</th><th>Врач</th><th>Специальность</th><th>Каб.</th><th>Статус</th><th></th></tr>
+{% for r in rows %}<tr>
+ <td><a href="{{url_for('log', aid=r.appointment_id)}}">{{r.appointment_id}}</a></td>
+ <td>{{r.start_time.strftime('%d.%m.%Y %H:%M')}}</td><td>{{r.patient}}</td><td>{{r.doctor}}</td>
+ <td>{{r.specialty}}</td><td>{{r.room_number}}</td><td><span class="tag {{r.status}}">{{r.status}}</span></td>
+ <td>{% if r.status=='scheduled' %}
+  <form class="inline" method="post" action="{{url_for('change_status', aid=r.appointment_id, action='complete')}}"><button>Принят</button></form>
+  <form class="inline" method="post" action="{{url_for('change_status', aid=r.appointment_id, action='noshow')}}"><button class="gray">Не пришёл</button></form>
+  <form class="inline" method="post" action="{{url_for('change_status', aid=r.appointment_id, action='cancel')}}"><button class="red">Отмена</button></form>
+ {% endif %}</td></tr>
+{% else %}<tr><td colspan="8">Ничего не найдено</td></tr>{% endfor %}</table>
+{% endblock %}

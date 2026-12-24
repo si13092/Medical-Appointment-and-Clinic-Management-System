@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic</title>
+<style>
+ body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1d2733}
+ nav{background:#0b6e74;padding:12px 24px;display:flex;gap:20px;align-items:center}
+ nav b{color:#fff;margin-right:12px}
+ nav a{color:#d8f1f2;text-decoration:none} nav a:hover{color:#fff}
+ main{max-width:1050px;margin:24px auto;padding:0 16px}
+ table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden}
+ th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #e6eaee;font-size:14px}
+ th{background:#e9eef2}
+ input,select,button{font:inherit;padding:7px 10px;border:1px solid #b8c2cc;border-radius:6px;background:#fff}
+ button{background:#0b6e74;color:#fff;border:0;cursor:pointer} button:hover{background:#09585d}
+ button.red{background:#b3261e} button.gray{background:#667}
+ form.inline{display:inline} .card{background:#fff;padding:18px;border-radius:8px;margin-bottom:18px}
+ .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end} label{display:flex;flex-direction:column;font-size:13px;gap:4px}
+ .msg{padding:10px 14px;border-radius:6px;margin-bottom:12px}
+ .ok{background:#d9f2e3;color:#14532d} .error{background:#fde2e0;color:#7a1c14}
+ .tag{padding:2px 8px;border-radius:10px;font-size:12px;background:#e5e9ee}
+ .scheduled{background:#dbeafe}.completed{background:#d9f2e3}.cancelled{background:#fde2e0}.no_show{background:#fef3c7}
+ .paid{background:#d9f2e3}.partial{background:#fef3c7}.unpaid{background:#fde2e0}
+</style></head><body>
+<nav><b>🏥 Clinic</b><a href="/">Приёмы</a><a href="/book">Записать</a><a href="/patients">Пациенты</a><a href="/invoices">Счета</a></nav>
+<main>
+{% for cat, m in get_flashed_messages(with_categories=true) %}<div class="msg {{cat}}">{{m}}</div>{% endfor %}
+{% block body %}{% endblock %}
+</main></body></html>

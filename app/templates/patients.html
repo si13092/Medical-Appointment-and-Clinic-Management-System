@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h2>Пациенты</h2>
+<form class="card" method="post"><div class="row">
+ <label>Имя <input name="first_name" required></label><label>Фамилия <input name="last_name" required></label>
+ <label>Дата рождения <input type="date" name="birth_date" required></label>
+ <label>Пол <select name="gender"><option>M</option><option>F</option></select></label>
+ <label>Телефон <input name="phone" required></label><label>Email <input type="email" name="email"></label>
+ <button>Добавить</button></div></form>
+<table><tr><th>№</th><th>ФИО</th><th>Дата рождения</th><th>Телефон</th><th>Визитов</th></tr>
+{% for r in rows %}<tr><td>{{r.patient_id}}</td><td>{{r.last_name}} {{r.first_name}}</td><td>{{r.birth_date}}</td><td>{{r.phone}}</td><td>{{r.visits}}</td></tr>{% endfor %}</table>
+{% endblock %}

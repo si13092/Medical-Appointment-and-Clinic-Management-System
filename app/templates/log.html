@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h2>История статусов приёма №{{aid}}</h2><p>Заполняется триггером в базе данных автоматически.</p>
+<table><tr><th>Было</th><th>Стало</th><th>Когда</th></tr>
+{% for r in rows %}<tr><td>{{r.old_status or '—'}}</td><td>{{r.new_status}}</td><td>{{r.changed_at.strftime('%d.%m.%Y %H:%M:%S')}}</td></tr>{% endfor %}</table>
+<p><a href="/">← назад</a></p>
+{% endblock %}

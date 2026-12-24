@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block body %}
+<h2>Записать на приём</h2>
+<form class="card" method="post">
+ <div class="row">
+  <label>Пациент <select name="patient_id" required>{% for p in patients %}<option value="{{p.patient_id}}">{{p.name}}</option>{% endfor %}</select></label>
+  <label>Врач <select name="doctor_id" id="doctor" required>{% for d in doctors %}<option value="{{d.doctor_id}}">{{d.name}} — {{d.specialty}}</option>{% endfor %}</select></label>
+  <label>Дата <input type="date" name="date" id="date" min="{{today}}" required></label>
+  <label>Свободное время <select name="time" id="time" required><option value="">— выберите врача и дату —</option></select></label>
+ </div><br>
+ <label>Причина визита <input name="reason" maxlength="200" placeholder="необязательно"></label><br>
+ <button>Записать</button>
+</form>
+<script>
+async function loadSlots(){
+  const d=document.getElementById('date').value, doc=document.getElementById('doctor').value, sel=document.getElementById('time');
+  if(!d){return}
+  const r=await fetch(`/api/slots?doctor=${doc}&date=${d}`); const t=await r.json();
+  sel.innerHTML = t.length ? t.map(x=>`<option>${x}</option>`).join('') : '<option value="">нет свободного времени</option>';
+}
+document.getElementById('date').addEventListener('change',loadSlots);
+document.getElementById('doctor').addEventListener('change',loadSlots);
+</script>
+{% endblock %}

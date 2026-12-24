@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h2>Счета</h2>
+<table><tr><th>№</th><th>Пациент</th><th>Сумма</th><th>Оплачено</th><th>Статус</th><th></th></tr>
+{% for r in rows %}<tr><td>{{r.invoice_id}}</td><td>{{r.patient}}</td><td>{{r.amount}}</td><td>{{r.paid}}</td>
+<td><span class="tag {{r.status}}">{{r.status}}</span></td>
+<td>{% if r.status!='paid' %}<form class="inline" method="post" action="{{url_for('pay', iid=r.invoice_id)}}">
+ <select name="method"><option>cash</option><option>card</option><option>insurance</option><option>transfer</option></select>
+ <button>Оплатить остаток</button></form>{% endif %}</td></tr>{% endfor %}</table>
+{% endblock %}
