@@ -38,7 +38,7 @@ CREATE INDEX idx_appointments_start   ON appointments(start_time);
 CREATE INDEX idx_appointments_status  ON appointments(status) WHERE status = 'scheduled';
 CREATE INDEX idx_doctors_specialty    ON doctors(specialty_id);
 CREATE INDEX idx_payments_invoice     ON payments(invoice_id);
-CREATE INDEX idx_patients_lastname    ON patients(lower(last_name));   -- case-insensitive search
+CREATE INDEX idx_patients_lastname    ON patients(lower(last_name));
 
 EXPLAIN SELECT * FROM patients WHERE lower(last_name) = 'bekova';
 
